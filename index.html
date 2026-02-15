@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>VEXILLARIUS</title>
+
+<style>
+body {
+    background-color: black;
+    color: red;
+    font-family: "Courier New", monospace;
+    text-align: center;
+    margin: 0;
+    padding: 40px;
+    overflow-x: hidden;
+}
+
+/* GLITCH TITLE */
+.glitch {
+    font-size: 42px;
+    position: relative;
+    color: red;
+    text-shadow: 0 0 10px red;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 0 red, -2px 0 white; }
+    20% { text-shadow: -2px 0 red, 2px 0 white; }
+    40% { text-shadow: 2px 2px red, -2px -2px white; }
+    60% { text-shadow: -2px -2px red, 2px 2px white; }
+    80% { text-shadow: 2px -2px red, -2px 2px white; }
+    100% { text-shadow: 0 0 10px red; }
+}
+
+img {
+    width: 80%;
+    max-width: 900px;
+    margin-top: 30px;
+    border: 2px solid red;
+    box-shadow: 0 0 20px red;
+}
+
+.coordinates {
+    margin-top: 20px;
+    font-size: 22px;
+    letter-spacing: 4px;
+}
+
+/* ARABIC WARNING */
+.arabic {
+    margin-top: 50px;
+    font-size: 26px;
+    font-family: "Amiri", serif;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="glitch">VEXILLARIUS SYSTEM</h1>
+
+<img src="map.png" alt="Map">
+
+<div class="coordinates">867.578.67</div>
+
+<div class="arabic" id="typing"></div>
+
+<audio id="glitchSound" autoplay>
+    <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = `تحذير !!
+لم تفتحَ رمزًا  بل أزحتَ الستار عن بوابةٍ يقوم بنيانها على ما لا يتصدّع.
+مرحبًا بك في عرين Vexillarius، حيثُ الجدرانُ تحفظُ صدى خطاي
+والشوارعُ تنطقُ بشواهدِ سيادتي.`;
+
+let i = 0;
+const speed = 40;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+window.onload = function() {
+    typeWriter();
+};
+</script>
+
+</body>
+</html>
